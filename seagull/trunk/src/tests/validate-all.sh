@@ -36,7 +36,7 @@ build() { # nombre, opciones de cmake...
 stage "0. Preflight"
 pkill seagull 2>/dev/null; sleep 1
 if ss -ltn | grep -q ':3868 '; then fail "puerto 3868 ocupado"; else ok "puerto 3868 libre"; fi
-for f in "$HERE/unit/test_auth.c" "$HERE/unit/test_radius.cpp" "$HERE/unit/test_bufferutils.cpp" "$HERE/unit/build-test-bufferutils.sh" "$HERE/test-cdata.sh" "$HERE/test-errorpaths.sh" "$HERE/test-correlation.sh" "$HERE/test-malformed.sh" "$HERE/test-correlation-run.sh" "$HERE/test-regexp.sh" "$HERE/test-expression.sh" "$HERE/test-cmdfail.sh" "$CERTS/cert.pem" "$CERTS/key.pem" "$HERE/run-diameter.sh" "$HERE/run-diameter-tls.sh" "$HERE/run-diameter-sctp.sh" "$HERE/run-diameter-load.sh" "$HERE/verify.sh" "$HERE/resumen.sh" "$HERE/validate-crypto.sh" "$EXPECTED/client.txt" "$EXPECTED/server.txt"; do
+for f in "$HERE/unit/test_auth.c" "$HERE/unit/test_radius.cpp" "$HERE/unit/test_bufferutils.cpp" "$HERE/unit/build-test-bufferutils.sh" "$HERE/test-cdata.sh" "$HERE/test-errorpaths.sh" "$HERE/test-correlation.sh" "$HERE/test-malformed.sh" "$HERE/test-correlation-run.sh" "$HERE/test-regexp.sh" "$HERE/test-expression.sh" "$HERE/test-cmdfail.sh" "$HERE/test-labelfail.sh" "$CERTS/cert.pem" "$CERTS/key.pem" "$HERE/run-diameter.sh" "$HERE/run-diameter-tls.sh" "$HERE/run-diameter-sctp.sh" "$HERE/run-diameter-load.sh" "$HERE/verify.sh" "$HERE/resumen.sh" "$HERE/validate-crypto.sh" "$EXPECTED/client.txt" "$EXPECTED/server.txt"; do
   if [ -f "$f" ]; then ok "existe $(basename "$f")"; else fail "falta $f"; fi
 done
 if git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
@@ -87,6 +87,8 @@ if grep -q 'RESULTADO: OK' "$D/regexp.log"; then ok "regexp en store: carga y re
 if grep -q 'RESULTADO: OK' "$D/expression.log"; then ok "format de set-value: carga, formatos largos y rechazo (ASan/LSan)"; else fail "format de set-value: carga, formatos largos y rechazo (ver $D/expression.log)"; fi
 "$HERE/test-cmdfail.sh" "$SRC/build-asan/bin" "$D/out-cmdfail" > "$D/cmdfail.log" 2>&1
 if grep -q 'RESULTADO: OK' "$D/cmdfail.log"; then ok "acciones invalidas en command de correlation (ASan/LSan)"; else fail "acciones invalidas en command de correlation (ver $D/cmdfail.log)"; fi
+"$HERE/test-labelfail.sh" "$SRC/build-asan/bin" "$D/out-labelfail" > "$D/labelfail.log" 2>&1
+if grep -q 'RESULTADO: OK' "$D/labelfail.log"; then ok "label y error posterior en la carga (ASan/LSan)"; else fail "label y error posterior en la carga (ver $D/labelfail.log)"; fi
 
 stage "3. Diameter TCP con ASan, comparado con la referencia gnu++98"
 "$HERE/verify.sh" "$SRC/build-asan/bin" "$D/out-tcp-asan" > "$D/tcp-asan.log" 2>&1

@@ -33,6 +33,7 @@ Antes de cada sesión: `export LC_ALL=C` (los scripts buscan `warning:` en ingl�
 | `test-regexp.sh` | `<regexp>` dentro de `<store>` en la carga del escenario: válida y rechazada (ASan/LSan, sin servidor) |
 | `test-expression.sh` | Atributo `format` de `set-value` en la carga: válido, largo (>100 caracteres) y rechazado (ASan/LSan/UBSan, sin servidor) |
 | `test-cmdfail.sh` | Acciones inválidas dentro de `<command>` de `<correlation>`: rechazo sin fugas (ASan/LSan, sin servidor) |
+| `test-labelfail.sh` | Comando con `label` y error posterior en la carga: los `T_LabelData` no se pierden (ASan/LSan, sin servidor) |
 | `lsan.supp` | Supresiones de LeakSanitizer (vacío a propósito: sin supresiones activas) |
 
 El entorno de cada corrida se genera copiando `exe-env/diameter-env` (que **no se
