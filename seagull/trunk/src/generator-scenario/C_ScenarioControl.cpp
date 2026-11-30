@@ -309,12 +309,26 @@ C_ScenarioControl::~C_ScenarioControl() {
   }
   DELETE_VAR(m_correl_name_list);
 
+  // acciones sin consumir (fallo al cargar: las posee el mapa)
+  {
+    T_CommandActionMap::iterator L_mit ;
+    for (L_mit = m_pre_action_map->begin(); L_mit != m_pre_action_map->end(); L_mit++) {
+      delete_action_list(L_mit->second);
+    }
+  }
   if (!m_pre_action_map->empty()) {
     m_pre_action_map->erase(m_pre_action_map->begin(), m_pre_action_map->end());
   }
   DELETE_VAR(m_pre_action_map);
 
 
+  // acciones sin consumir (fallo al cargar: las posee el mapa)
+  {
+    T_CommandActionMap::iterator L_mit ;
+    for (L_mit = m_post_action_map->begin(); L_mit != m_post_action_map->end(); L_mit++) {
+      delete_action_list(L_mit->second);
+    }
+  }
   if (!m_post_action_map->empty()) {
     m_post_action_map->erase(m_post_action_map->begin(), m_post_action_map->end());
   }
@@ -4002,6 +4016,8 @@ bool C_ScenarioControl::analyze_correlation_command  (C_XmlData *P_data,
                                 L_preActionMapLst,
                                 true) ;
         if (L_result == -1) {
+          delete_action_list(L_preActionLabelList);
+          delete_action_list(L_postActionLabelList);
           return (false);
         }
       }
@@ -4031,6 +4047,8 @@ bool C_ScenarioControl::analyze_correlation_command  (C_XmlData *P_data,
                                 L_postActionMapLst,
                                 true) ;
         if (L_result == -1) {
+          delete_action_list(L_preActionLabelList);
+          delete_action_list(L_postActionLabelList);
           return (false);
         }
       }
