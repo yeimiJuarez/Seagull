@@ -3727,6 +3727,14 @@ bool C_ScenarioControl::fromXml (C_XmlData     *P_data,
       }
     }
 
+    // carga fallida: la lista local es la unica duena de los T_LabelData
+    if (L_XmlOk == false) {
+      for (L_it = L_label_data_list.begin(); L_it != L_label_data_list.end(); L_it++) {
+        FREE_VAR(*L_it);
+      }
+      L_label_data_list.erase(L_label_data_list.begin(), L_label_data_list.end());
+    }
+
     if (L_XmlOk == true) {
       if ((m_label_table_size = L_label_data_list.size ()) > 0) {
         ALLOC_TABLE(m_label_table,
